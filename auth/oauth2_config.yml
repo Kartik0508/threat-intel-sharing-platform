@@ -1,0 +1,228 @@
+# ============================================================
+# TISP — OAuth2 / OIDC Configuration
+# Reference: §8 Authentication & Authorization
+# ============================================================
+#
+# This file documents the OAuth2/OIDC integration configuration
+# for TISP services. Active Directory / enterprise SSO integration
+# is documented-only per §1.4 (out of scope for initial deployment).
+#
+# Supported flows:
+#   - Authorization Code Flow (MISP, TheHive, Kibana)
+#   - Client Credentials Flow (service-to-service)
+#
+# Identity Providers supported:
+#   - Keycloak (recommended — self-hosted, FOSS)
+#   - Azure AD / Microsoft Entra ID
+#   - Google Workspace
+#   - Generic OIDC provider
+
+# ── Global OAuth2 Settings ────────────────────────────────
+oauth2:
+  enabled: false                      # Set true when IdP is configured
+  provider: "keycloak"                # keycloak | azure_ad | google | generic
+
+  # PKCE (Proof Key for Code Exchange) — required for public clients
+  pkce_enabled: true
+  code_challenge_method: "S256"
+
+  # Token settings
+  access_token_lifetime: 3600         # seconds (1 hour)
+  refresh_token_lifetime: 86400       # seconds (24 hours)
+  id_token_algorithm: "RS256"
+
+# ── Keycloak IdP Configuration (Recommended) ──────────────
+keycloak:
+  realm: "tisp"
+  base_url: "https://auth.tisp.local"
+  realm_url: "https://auth.tisp.local/realms/tisp"
+
+  # OIDC discovery endpoint
+  discovery_url: "https://auth.tisp.local/realms/tisp/.well-known/openid-configuration"
+
+  # Realm-level settings
+  realm_config:
+    display_name: "TISP Platform"
+    ssl_required: "all"
+    registration_allowed: false       # No self-registration
+    login_with_email_allowed: true
+    duplicate_emails_allowed: false
+    brute_force_protected: true
+    failure_factor: 5                 # lock after 5 failures
+    wait_increment_seconds: 900       # 15-minute lockout
+    max_failure_wait_seconds: 900
+    mfa_required: true                # TOTP enforced at realm level
+
+  # Role mapping: Keycloak realm roles → TISP roles
+  role_mapping:
+    tisp-admin:       "TISP-Admin"
+    tisp-analyst:     "TISP-Analyst"
+    tisp-contributor: "TISP-Contributor"
+    tisp-readonly:    "TISP-ReadOnly"
+    tisp-auditor:     "TISP-Auditor"
+
+# ── MISP OIDC Client ──────────────────────────────────────
+misp_client:
+  client_id: "tisp-misp"
+  client_secret: "${MISP_OIDC_CLIENT_SECRET}"   # set in .env
+  redirect_uris:
+    - "https://misp.tisp.local/users/login"
+    - "https://misp.tisp.local/auth/callback"
+  post_logout_redirect_uris:
+    - "https://misp.tisp.local"
+  scopes:
+    - "openid"
+    - "profile"
+    - "email"
+    - "roles"
+  response_types: ["code"]
+  grant_types: ["authorization_code", "refresh_token"]
+
+  # MISP plugin configuration (add to MISP Server Settings)
+  misp_plugin_settings:
+    Plugin.CustomAuth_enable: true
+    Plugin.CustomAuth_name: "OIDC"
+    Plugin.CustomAuth_button: "Sign in with TISP SSO"
+    Plugin.CustomAuth_url: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/auth"
+    Plugin.CustomAuth_token_url: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/token"
+    Plugin.CustomAuth_userinfo_url: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/userinfo"
+    Plugin.CustomAuth_client_id: "tisp-misp"
+    Plugin.CustomAuth_client_secret: "${MISP_OIDC_CLIENT_SECRET}"
+    Plugin.CustomAuth_role_mapper: "role_mapper.json"
+
+# ── TheHive OIDC Client ───────────────────────────────────
+thehive_client:
+  client_id: "tisp-thehive"
+  client_secret: "${THEHIVE_OIDC_CLIENT_SECRET}"
+  redirect_uris:
+    - "https://thehive.tisp.local/ssoCallback"
+  scopes:
+    - "openid"
+    - "profile"
+    - "email"
+    - "roles"
+  response_types: ["code"]
+  grant_types: ["authorization_code", "refresh_token"]
+
+  # TheHive OIDC config (application.conf addition)
+  thehive_conf: |
+    auth {
+      providers = [
+        {name = session}
+        {name = basic, realm = thehive}
+        {
+          name = oauth2
+          clientId = "tisp-thehive"
+          clientSecret = "${THEHIVE_OIDC_CLIENT_SECRET}"
+          redirectUri = "https://thehive.tisp.local/ssoCallback"
+          responseType = "code"
+          grantType = "authorization_code"
+          authorizationUrl = "https://auth.tisp.local/realms/tisp/protocol/openid-connect/auth"
+          tokenUrl = "https://auth.tisp.local/realms/tisp/protocol/openid-connect/token"
+          userInfoUrl = "https://auth.tisp.local/realms/tisp/protocol/openid-connect/userinfo"
+          scope = ["openid", "email", "profile", "roles"]
+          userIdField = "email"
+          userOrganisation = "TISP"
+          mappingAttributes {
+            login = "email"
+            name = "name"
+            roles = "realm_access.roles"
+          }
+        }
+      ]
+    }
+
+# ── Kibana OIDC Client ────────────────────────────────────
+kibana_client:
+  client_id: "tisp-kibana"
+  client_secret: "${KIBANA_OIDC_CLIENT_SECRET}"
+  redirect_uris:
+    - "https://kibana.tisp.local/api/security/oidc/callback"
+  scopes:
+    - "openid"
+    - "profile"
+    - "email"
+    - "roles"
+
+  # Kibana OIDC config (kibana.yml additions)
+  kibana_yml: |
+    xpack.security.authc.providers:
+      oidc.oidc1:
+        order: 0
+        realm: "oidc1"
+        description: "Sign in with TISP SSO"
+        icon: "https://auth.tisp.local/favicon.ico"
+        hint: "Use your TISP organization credentials"
+
+    # Elasticsearch OIDC realm (elasticsearch.yml)
+    xpack.security.authc.realms.oidc.oidc1:
+      order: 1
+      rp.client_id: "tisp-kibana"
+      rp.response_type: "code"
+      rp.redirect_uri: "https://kibana.tisp.local/api/security/oidc/callback"
+      op.issuer: "https://auth.tisp.local/realms/tisp"
+      op.authorization_endpoint: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/auth"
+      op.token_endpoint: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/token"
+      op.userinfo_endpoint: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/userinfo"
+      op.jwkset_path: "https://auth.tisp.local/realms/tisp/protocol/openid-connect/certs"
+      claims.principal: "email"
+      claims.groups: "roles"
+
+# ── Service-to-Service (Client Credentials Flow) ─────────
+service_accounts:
+  # Used for automated scripts (run_simulation.py, audit_logger.py, etc.)
+  tisp-automation:
+    client_id: "tisp-automation"
+    client_secret: "${AUTOMATION_OIDC_CLIENT_SECRET}"
+    grant_type: "client_credentials"
+    scopes: ["tisp:read", "tisp:write"]
+    allowed_origins: ["10.0.0.0/24"]   # platform-net only
+
+# ── Azure AD / Microsoft Entra ID (Alternative) ───────────
+azure_ad:
+  enabled: false
+  tenant_id: "${AZURE_TENANT_ID}"
+  client_id: "${AZURE_CLIENT_ID}"
+  client_secret: "${AZURE_CLIENT_SECRET}"
+  authority: "https://login.microsoftonline.com/${AZURE_TENANT_ID}"
+  scopes: ["openid", "profile", "email", "User.Read"]
+  token_endpoint: "https://login.microsoftonline.com/${AZURE_TENANT_ID}/oauth2/v2.0/token"
+  authorization_endpoint: "https://login.microsoftonline.com/${AZURE_TENANT_ID}/oauth2/v2.0/authorize"
+  jwks_uri: "https://login.microsoftonline.com/${AZURE_TENANT_ID}/discovery/v2.0/keys"
+
+  # Group-to-role mapping (Azure AD security groups → TISP roles)
+  group_mapping:
+    "TISP-Admins-AAD-Group-ID":       "TISP-Admin"
+    "TISP-Analysts-AAD-Group-ID":     "TISP-Analyst"
+    "TISP-Contributors-AAD-Group-ID": "TISP-Contributor"
+    "TISP-ReadOnly-AAD-Group-ID":     "TISP-ReadOnly"
+    "TISP-Auditors-AAD-Group-ID":     "TISP-Auditor"
+
+# ── Deployment Notes ──────────────────────────────────────
+deployment_notes:
+  keycloak_setup: |
+    1. Deploy Keycloak container: add to docker-compose.yml
+       image: quay.io/keycloak/keycloak:23.0
+       environment:
+         KEYCLOAK_ADMIN: admin
+         KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+       command: start --hostname=auth.tisp.local
+
+    2. Create realm: POST /admin/realms body=keycloak.realm_config
+
+    3. Create clients: tisp-misp, tisp-thehive, tisp-kibana
+
+    4. Create realm roles matching role_mapping above
+
+    5. Assign users to roles via Keycloak admin UI
+
+    6. Add to .env:
+       MISP_OIDC_CLIENT_SECRET=<generate with: openssl rand -hex 32>
+       THEHIVE_OIDC_CLIENT_SECRET=<generate with: openssl rand -hex 32>
+       KIBANA_OIDC_CLIENT_SECRET=<generate with: openssl rand -hex 32>
+       KEYCLOAK_ADMIN_PASSWORD=<strong-password>
+
+  current_status: |
+    OAuth2/OIDC is documented and ready for integration.
+    Current deployment uses native MISP API key auth and TheHive session auth.
+    Activate by setting oauth2.enabled=true and completing Keycloak deployment.

@@ -1,0 +1,115 @@
+# =============================================================================
+# TISP — Threat Intelligence Sharing Platform
+# Python Dependencies
+#
+# Install with uv inside a virtual environment:
+#   uv venv
+#   source .venv/bin/activate
+#   uv pip install -r requirements.txt
+# =============================================================================
+
+# =============================================================================
+# CORE — HTTP, Config, Validation, Logging, Utilities
+# =============================================================================
+requests>=2.31.0            # HTTP client for all API calls
+httpx>=0.25.0               # Async HTTP client (FastAPI, enrichment)
+urllib3>=2.0.0              # HTTP connection pooling
+
+python-dotenv>=1.0.0        # Load .env files into environment
+pydantic>=2.0.0             # Data models and validation
+pydantic-settings>=2.0.0    # Settings management from .env
+
+click>=8.1.0                # CLI argument parsing for scripts
+rich>=13.5.0                # Colored tables, progress bars in terminal
+tqdm>=4.66.0                # Progress bars for bulk ingestion tasks
+loguru>=0.7.0               # Structured logging with log rotation
+tenacity>=8.2.0             # Automatic retry with exponential backoff
+python-dateutil>=2.8.2      # Flexible date/time parsing
+pytz>=2023.3                # Timezone handling
+
+# =============================================================================
+# MISP — Malware Information Sharing Platform
+# =============================================================================
+pymisp>=2.4.170             # Official MISP Python API client
+
+# =============================================================================
+# STIX / TAXII — Threat Intelligence Standards
+# =============================================================================
+stix2>=3.0.1                # STIX 2.1 bundle creation, parsing, validation
+taxii2-client>=2.3.0        # TAXII 2.1 feed subscription and polling
+stix2-validator>=3.1.0      # Validate STIX 2.1 bundles against schema
+
+# =============================================================================
+# ANALYSIS — Pattern Detection, Correlation, Enrichment
+# =============================================================================
+pandas>=2.0.0               # IOC dataframes, frequency analysis, trend detection
+numpy>=1.24.0               # Numerical operations for statistical analysis
+scikit-learn>=1.3.0         # Clustering (K-Means, DBSCAN) for campaign grouping
+networkx>=3.1               # Graph-based correlation of IOC relationships
+python-whois>=0.8.0         # WHOIS lookups for domain enrichment
+
+# YARA rule validation
+# Note: yara-python requires system lib: sudo apt install -y libyara-dev
+yara-python>=4.3.0
+
+# Fuzzy hashing for malware similarity detection
+# ssdeep has a broken build system — install separately:
+#   pip install ssdeep --no-build-isolation
+# or use the maintained fork:
+#   pip install pydeep2
+pydeep2>=0.3                # Maintained ssdeep fork — fuzzy hashing for malware similarity
+
+# =============================================================================
+# ELASTICSEARCH — Indexing, Search, Analytics
+# =============================================================================
+elasticsearch>=8.13.0       # Elasticsearch 8.x Python client
+elasticsearch-dsl>=8.9.0    # High-level query DSL for Elasticsearch
+
+# =============================================================================
+# THEHIVE / CORTEX — Incident Response Integration
+# =============================================================================
+thehive4py>=1.8.0           # TheHive API client for case management
+
+# =============================================================================
+# ENRICHMENT — External Threat Intelligence APIs
+# =============================================================================
+vt-py>=0.18.0               # VirusTotal API v3 client
+shodan>=1.30.0              # Shodan internet intelligence API
+
+# =============================================================================
+# FASTAPI — Custom Backend REST API
+# =============================================================================
+fastapi>=0.100.0            # High-performance REST API framework
+uvicorn[standard]>=0.23.0   # ASGI server to run FastAPI
+python-multipart>=0.0.6     # Multipart file upload support for FastAPI
+
+# =============================================================================
+# SECURITY — Encryption, Anonymization
+# =============================================================================
+cryptography>=41.0.0        # AES-256-GCM encryption for data at rest
+pynacl>=1.5.0               # NaCl bindings — symmetric/asymmetric encryption
+
+# =============================================================================
+# MONITORING & REPORTING
+# =============================================================================
+jinja2>=3.1.0               # HTML report templating
+matplotlib>=3.7.0           # Chart generation for PDF/HTML reports
+seaborn>=0.12.0             # Statistical visualization for dashboards
+reportlab>=4.0.0            # Pure Python PDF report generation
+
+# =============================================================================
+# INTEGRATIONS — SIEM / SOAR / IDS
+# =============================================================================
+slack-sdk>=3.21.0           # Slack webhook notifications
+schedule>=1.2.0             # Cron-style scheduling for feed pullers
+
+# =============================================================================
+# DEVELOPMENT & TESTING
+# =============================================================================
+pytest>=7.4.0               # Unit and integration test runner
+pytest-asyncio>=0.21.0      # Async test support for FastAPI endpoints
+pytest-cov>=4.1.0           # Test coverage reporting
+black>=23.0.0               # Code formatter
+ruff>=0.1.0                 # Fast Python linter
+mypy>=1.5.0                 # Static type checking
+ipython>=8.14.0             # Interactive shell for debugging

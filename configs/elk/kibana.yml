@@ -1,0 +1,44 @@
+# =============================================================================
+# Kibana Configuration — TISP Platform
+# Web UI: https://kibana.tisp.local
+# =============================================================================
+
+# --- Server ---
+server.host: "0.0.0.0"
+server.port: 5601
+server.name: "tisp-kibana"
+server.publicBaseUrl: "https://kibana.tisp.local"
+
+# --- Elasticsearch connection ---
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+elasticsearch.requestTimeout: 90000
+elasticsearch.shardTimeout: 30000
+
+# --- Saved objects encryption (must be 32+ chars, set via env var) ---
+# xpack.encryptedSavedObjects.encryptionKey is set via XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY
+
+# --- Reporting ---
+xpack.reporting.enabled: true
+xpack.reporting.kibanaServer.hostname: kibana.tisp.local
+
+# --- Logging ---
+logging:
+  appenders:
+    file:
+      type: file
+      fileName: /usr/share/kibana/data/kibana.log
+      layout:
+        type: json
+  root:
+    appenders: [default, file]
+    level: warn
+
+# --- Telemetry (disabled) ---
+telemetry.enabled: false
+telemetry.optIn: false
+
+# --- News feed (disabled) ---
+newsfeed.enabled: false
+
+# --- Maps (disable if no API key) ---
+map.includeElasticMapsService: false

@@ -1,0 +1,19 @@
+{
+  "submitted_rules": {
+    "TISP_Demo_Suspicious_PowerShell": {
+      "event_id": 4,
+      "file": "/tmp/tisp_demo_9jequ483.yar",
+      "date": "2026-04-15T20:46:28.127237"
+    },
+    "TISP_Demo_Cobalt_Strike_Beacon": {
+      "event_id": 4,
+      "file": "/tmp/tisp_demo_9jequ483.yar",
+      "date": "2026-04-15T20:46:28.405061"
+    },
+    "TISP_Demo_Ransomware_FileExt_Rename": {
+      "event_id": 4,
+      "file": "/tmp/tisp_demo_9jequ483.yar",
+      "date": "2026-04-15T20:46:28.635010"
+    }
+  }
+}

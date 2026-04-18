@@ -1,0 +1,262 @@
+# ============================================================
+# TISP — TAXII 2.1 Server Configuration
+# Reference: §11 STIX/TAXII Integration
+# ============================================================
+#
+# This file configures the cti-taxii-server instance that
+# serves STIX 2.1 bundles to authenticated subscribers.
+#
+# Server: cti-taxii-server (Medallion backend)
+# Docker service: taxii (in docker-compose.yml)
+# Endpoint: https://taxii.tisp.local
+# Spec: TAXII 2.1 (OASIS CTI TC — oasis-open.org/committees/cti)
+
+# ── Server Identity ───────────────────────────────────────
+server:
+  title: "TISP TAXII 2.1 Server"
+  description: >
+    Threat Intelligence Sharing Platform — TAXII feed for
+    STIX 2.1 bundles. Serves verified member organizations
+    with curated threat intelligence.
+  contact: "admin@tisp.local"
+  api_root_path: "/taxii2"
+  default_api_root: "tisp"
+
+# ── API Roots ─────────────────────────────────────────────
+api_roots:
+  - id: "tisp"
+    title: "TISP Main API Root"
+    description: "Primary threat intelligence sharing feed"
+    versions: ["application/taxii+json;version=2.1"]
+    max_content_length: 10485760    # 10 MB per bundle
+
+# ── Collections ───────────────────────────────────────────
+collections:
+  - id: "iocs"
+    title: "IOC Feed"
+    description: "Curated indicators of compromise — IP, domain, hash, URL"
+    can_read: true
+    can_write: false                # read-only for subscribers
+    media_types:
+      - "application/stix+json;version=2.1"
+    tlp_filter: ["WHITE", "GREEN"]  # only non-sensitive indicators
+    requires_auth: true
+    allowed_roles: ["TISP-Admin", "TISP-Analyst", "TISP-Contributor", "TISP-ReadOnly"]
+
+  - id: "threat-reports"
+    title: "Threat Intelligence Reports"
+    description: "Full STIX bundles including reports, campaigns, TTPs"
+    can_read: true
+    can_write: false
+    media_types:
+      - "application/stix+json;version=2.1"
+    tlp_filter: ["WHITE", "GREEN", "AMBER"]
+    requires_auth: true
+    allowed_roles: ["TISP-Admin", "TISP-Analyst"]
+
+  - id: "yara-rules"
+    title: "YARA Detection Rules"
+    description: "YARA rules as STIX indicator objects"
+    can_read: true
+    can_write: false
+    media_types:
+      - "application/stix+json;version=2.1"
+    tlp_filter: ["WHITE", "GREEN"]
+    requires_auth: true
+    allowed_roles: ["TISP-Admin", "TISP-Analyst"]
+
+  - id: "ingest"
+    title: "Ingest Collection"
+    description: "Write endpoint for submitting new STIX bundles"
+    can_read: false
+    can_write: true
+    media_types:
+      - "application/stix+json;version=2.1"
+    requires_auth: true
+    allowed_roles: ["TISP-Admin", "TISP-Analyst", "TISP-Contributor"]
+    validation:
+      require_stix_validation: true
+      min_objects_per_bundle: 1
+      max_objects_per_bundle: 1000
+
+# ── Authentication ────────────────────────────────────────
+authentication:
+  method: "basic"                   # basic | bearer | certificate
+  realm: "TISP TAXII Server"
+
+  # Users map to MISP API keys via the taxii_client.py
+  # Credentials are validated against MISP session
+  # For production: replace with OIDC bearer token auth
+
+  # Basic auth credentials (set in .env)
+  users:
+    - username: "${TAXII_ADMIN_USER}"
+      password: "${TAXII_ADMIN_PASSWORD}"
+      role: "TISP-Admin"
+      collections: ["iocs", "threat-reports", "yara-rules", "ingest"]
+
+    - username: "${TAXII_ANALYST_USER}"
+      password: "${TAXII_ANALYST_PASSWORD}"
+      role: "TISP-Analyst"
+      collections: ["iocs", "threat-reports", "yara-rules", "ingest"]
+
+    - username: "${TAXII_READONLY_USER}"
+      password: "${TAXII_READONLY_PASSWORD}"
+      role: "TISP-ReadOnly"
+      collections: ["iocs"]
+
+# ── Backend Storage ───────────────────────────────────────
+backend:
+  type: "memory"                    # memory | mongodb | postgresql
+  # For production use mongodb or postgresql:
+  # type: "mongodb"
+  # mongodb:
+  #   uri: "mongodb://taxii:${MONGO_PASSWORD}@mongodb:27017/taxii"
+  #   database: "taxii"
+
+# ── STIX Version ──────────────────────────────────────────
+stix:
+  version: "2.1"
+  supported_object_types:
+    - "bundle"
+    - "indicator"
+    - "malware"
+    - "threat-actor"
+    - "campaign"
+    - "attack-pattern"
+    - "course-of-action"
+    - "observed-data"
+    - "report"
+    - "relationship"
+    - "sighting"
+    - "identity"
+    - "vulnerability"
+    - "tool"
+    - "infrastructure"
+    - "intrusion-set"
+    - "location"
+    - "marking-definition"
+
+# ── TLP Handling ──────────────────────────────────────────
+tlp:
+  enforce: true
+  marking_definitions:
+    white:  "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+    green:  "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+    amber:  "marking-definition--f88d31f6-1f26-4a72-a073-be7a14e73f5c"
+    red:    "marking-definition--5e57c739-391a-4eb3-b6be-7d15ca92d5ed"
+  default_marking: "green"
+  public_collections:               # collections accessible without auth (empty = all require auth)
+    - []
+
+# ── Rate Limiting ─────────────────────────────────────────
+rate_limiting:
+  enabled: true
+  requests_per_hour: 1000
+  burst_size: 100
+  rate_limit_by: "api_key"         # api_key | ip_address
+
+# ── Pagination ────────────────────────────────────────────
+pagination:
+  default_page_size: 100
+  max_page_size: 1000
+  cursor_based: true                # TAXII 2.1 next/prev cursors
+
+# ── Filtering ─────────────────────────────────────────────
+filtering:
+  # Supported TAXII 2.1 filters
+  supported_filters:
+    - "added_after"                 # timestamp
+    - "id"                          # STIX object ID
+    - "type"                        # STIX object type
+    - "version"                     # STIX spec version
+    - "spec_version"
+
+# ── Logging ───────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_requests: true
+  log_file: "/var/log/taxii/access.log"
+  audit_integration: true           # emit to TISP audit_logger
+  audit_category: "sharing"         # maps to audit_logger sharing category
+
+# ── TLS ───────────────────────────────────────────────────
+tls:
+  enabled: true
+  # TLS terminated at Nginx — TAXII container listens on HTTP internally
+  # Nginx proxies: https://taxii.tisp.local → http://taxii:5000
+  proxy_behind_nginx: true
+  trusted_proxy: "nginx"
+
+# ── TISP Integration ──────────────────────────────────────
+tisp_integration:
+  # How bundles are sourced for serving
+  bundle_source: "stix_bundle_generator"
+  generator_script: "stix_taxii/stix_bundle_generator.py"
+  bundle_directory: "scripts/ingestion/stix_output/"
+
+  # How incoming writes are handled
+  ingest_script: "scripts/ingestion/misp_ioc_ingest.py"
+  validate_before_ingest: true
+  validator_script: "stix_taxii/stix_validator.py"
+
+  # MISP connection for live bundle generation
+  misp_url: "${MISP_DIRECT_URL}"
+  misp_api_key: "${MISP_ADMIN_API_KEY}"
+
+  # Poll interval for refreshing served bundles (minutes)
+  bundle_refresh_interval: 5
+
+# ── Environment Variables Required ────────────────────────
+# Add to .env:
+#
+# TAXII_ADMIN_USER=taxii-admin
+# TAXII_ADMIN_PASSWORD=<generate: openssl rand -base64 24>
+# TAXII_ANALYST_USER=taxii-analyst
+# TAXII_ANALYST_PASSWORD=<generate: openssl rand -base64 24>
+# TAXII_READONLY_USER=taxii-readonly
+# TAXII_READONLY_PASSWORD=<generate: openssl rand -base64 24>
+
+# ── Docker Compose Service Reference ──────────────────────
+# service 'taxii' in docker-compose.yml:
+#   image: fraunhoferaisec/cti-taxii-server:latest
+#   volumes:
+#     - ./stix_taxii/taxii_server_config.yml:/app/config.yml
+#   environment:
+#     - TAXII_CONFIG=/app/config.yml
+#   ports:
+#     - "5000:5000"   # internal only; Nginx proxies externally
+
+# ── Client Connection Examples ────────────────────────────
+client_examples:
+  list_collections: |
+    python3 stix_taxii/taxii_client.py --list-collections
+
+  pull_iocs: |
+    python3 stix_taxii/taxii_client.py \
+      --ingest \
+      --collection iocs \
+      --since 2026-04-10
+
+  pull_dry_run: |
+    python3 stix_taxii/taxii_client.py \
+      --ingest --dry-run \
+      --collection iocs
+
+  curl_discovery: |
+    curl -s -k \
+      -u ${TAXII_READONLY_USER}:${TAXII_READONLY_PASSWORD} \
+      -H "Accept: application/taxii+json;version=2.1" \
+      https://taxii.tisp.local/taxii2/
+
+  curl_collections: |
+    curl -s -k \
+      -u ${TAXII_READONLY_USER}:${TAXII_READONLY_PASSWORD} \
+      -H "Accept: application/taxii+json;version=2.1" \
+      https://taxii.tisp.local/taxii2/tisp/collections/
+
+  curl_get_objects: |
+    curl -s -k \
+      -u ${TAXII_ANALYST_USER}:${TAXII_ANALYST_PASSWORD} \
+      -H "Accept: application/stix+json;version=2.1" \
+      "https://taxii.tisp.local/taxii2/tisp/collections/iocs/objects/?added_after=2026-04-10T00:00:00Z"

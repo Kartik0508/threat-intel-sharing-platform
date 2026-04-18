@@ -1,0 +1,46 @@
+# =============================================================================
+# Elasticsearch Configuration — TISP Platform
+# Shared instance for: OpenCTI, TheHive, Cortex, Kibana, Logstash
+# NOTE: Security disabled for development. Enable xpack.security for production.
+# =============================================================================
+
+# --- Cluster ---
+cluster.name: tisp-cluster
+node.name: tisp-es-node-01
+
+# --- Network ---
+network.host: 0.0.0.0
+http.host: 0.0.0.0
+http.port: 9200
+transport.host: localhost
+transport.port: 9300
+
+# --- Discovery (single-node mode) ---
+discovery.type: single-node
+
+# --- Security (disabled for development) ---
+xpack.security.enabled: false
+xpack.security.http.ssl.enabled: false
+xpack.security.transport.ssl.enabled: false
+
+# --- Performance tuning ---
+indices.query.bool.max_clause_count: 4096
+script.max_compilations_rate: "1024/1m"
+indices.memory.index_buffer_size: 20%
+
+# --- Index settings ---
+action.destructive_requires_name: true
+action.auto_create_index: ".watches,.triggered_watches,.watcher-history-*,misp-*,opencti_*,thehive_*,cortex_*,tisp-*,.kibana*,.tasks,.monitoring*"
+
+# --- Logging ---
+logger.level: WARN
+logger.org.elasticsearch.deprecation: ERROR
+
+# --- Thread pool ---
+thread_pool.write.queue_size: 1000
+thread_pool.search.queue_size: 1000
+
+# --- CORS (for Kibana) ---
+http.cors.enabled: true
+http.cors.allow-origin: "*"
+http.cors.allow-headers: "X-Requested-With,Content-Type,Content-Length,Authorization"

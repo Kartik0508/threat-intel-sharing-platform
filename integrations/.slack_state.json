@@ -1,0 +1,10 @@
+{
+  "sent_event_ids": [],
+  "sent_spike_timestamps": [],
+  "known_malware_families": [],
+  "sent_family_alerts": [],
+  "last_health_alert": {},
+  "last_run": {
+    "all": "2026-04-16T11:52:06.916884+00:00"
+  }
+}

@@ -1,0 +1,154 @@
+# ============================================================
+# TISP Simulation — OrgAlpha Configuration
+# Section: §11 Multi-Organisation Simulation
+# ============================================================
+#
+# OrgAlpha represents a mature financial-sector CSIRT with
+# a HIGH trust score, active IOC contributor and consumer.
+# Campaigns: Operation ShadowNet (APT C2 infrastructure)
+
+org:
+  name: "OrgAlpha"
+  display_name: "Alpha Financial CSIRT"
+  sector: "Finance"
+  type: "CSIRT"
+  jurisdiction: "EU"
+  network: "192.168.10.0/24"
+  description: >
+    Simulated financial-sector CSIRT. High-volume, high-quality
+    contributor. Participates in all TAXII exchanges. Holds
+    HIGH trust band and auto-share privileges.
+
+# ── Identity & Credentials ─────────────────────────────────
+identity:
+  misp_org_name: "TISP-Alpha"
+  analyst_email: "analyst@tisp-alpha.local"
+  analyst_password: "Alpha@TISP#Sim2024!"
+  admin_email: "admin@tisp-alpha.local"
+  api_key_env: "MISP_ALPHA_API_KEY"   # set in .env after provisioning
+
+# ── Trust Score (§7.4) ─────────────────────────────────────
+trust:
+  target_score: 85
+  band: "HIGH"
+  verified: true
+  dsa_signed: true
+  total_submissions: 100
+  endorsements: 1               # endorsed by OrgDelta (Government)
+  sharing_privileges:
+    auto_share: true            # HIGH band — no analyst gate
+    taxii_access: true
+    tlp_levels: ["WHITE", "GREEN", "AMBER"]   # RED requires explicit approval
+
+# ── Network Profile ────────────────────────────────────────
+network:
+  subnet: "192.168.10.0/24"
+  gateway: "192.168.10.1"
+  analyst_workstation: "192.168.10.10"
+  siem_host: "192.168.10.50"
+  known_ips:
+    - "192.168.10.10"
+    - "192.168.10.11"
+    - "192.168.10.50"
+  geolocation:
+    country: "DE"
+    city: "Frankfurt"
+    lat: 50.1109
+    lon: 8.6821
+
+# ── Simulation Campaigns ──────────────────────────────────
+campaigns:
+  - id: "ALPHA-C1"
+    name: "Operation ShadowNet"
+    description: "APT group C2 infrastructure targeting financial sector"
+    mitre_attack:
+      - "T1071.001"    # Application Layer Protocol: Web Protocols
+      - "T1041"        # Exfiltration Over C2 Channel
+      - "T1059.003"    # Command and Scripting Interpreter: Windows Command Shell
+      - "T1566.001"    # Phishing: Spearphishing Attachment
+    threat_level: 2    # MEDIUM (MISP scale: 1=High, 2=Med, 3=Low, 4=Undef)
+    tlp: "AMBER"
+    tags:
+      - "tisp:apt"
+      - "tisp:simulation"
+      - "tisp:org:alpha"
+      - "misp-galaxy:threat-actor=\"APT28\""
+    iocs:
+      # Unique to OrgAlpha
+      - type: "ip-dst"
+        value: "91.195.240.117"
+        comment: "APT C2 server — Europe-hosted VPS"
+        to_ids: true
+      - type: "domain"
+        value: "shadownet-c2.tisp.test"
+        comment: "Primary C2 domain"
+        to_ids: true
+      - type: "url"
+        value: "http://shadownet-c2.tisp.test/gate.php"
+        comment: "C2 gate endpoint for beacon check-in"
+        to_ids: true
+      - type: "sha256"
+        value: "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+        comment: "Dropper binary — SHA256"
+        to_ids: true
+      - type: "email-src"
+        value: "exfil@shadownet.tisp.test"
+        comment: "Data exfiltration email observed in traffic"
+        to_ids: false
+      # SHARED IOCs — overlap with TISP-Beta (triggers correlation)
+      - type: "ip-dst"
+        value: "45.142.212.55"
+        comment: "Shared C2 — also seen in LockVault campaign (OrgBeta)"
+        to_ids: true
+        overlap_orgs: ["OrgBeta"]
+      - type: "md5"
+        value: "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
+        comment: "Shared payload hash — Alpha and Beta"
+        to_ids: true
+        overlap_orgs: ["OrgBeta"]
+      # SHARED IOC — overlap with ALL THREE orgs (3-source anchor)
+      - type: "domain"
+        value: "apt-staging.tisp.test"
+        comment: "Staging domain — shared infrastructure observed across campaigns"
+        to_ids: true
+        overlap_orgs: ["OrgBeta", "OrgGamma"]
+
+# ── Expected Behaviours in Simulation ─────────────────────
+expected_results:
+  T01_ioc_submission:
+    description: "OrgAlpha submits Operation ShadowNet event"
+    expected:
+      - "MISP event created with 8 attributes"
+      - "STIX bundle generated (stix_bundle_generator.py)"
+      - "Bundle published to TAXII iocs collection"
+      - "Trust score history updated (clean submission)"
+  T03_alert_trigger:
+    description: "apt-staging.tisp.test submitted by 3 orgs triggers alert"
+    expected:
+      - "Correlation engine detects 3-source overlap"
+      - "TheHive case auto-created with HIGH severity"
+      - "Slack alert fires (emerging_threat_alert.py)"
+  T04_false_positive:
+    description: "OrgBeta marks OrgAlpha IOC as false positive"
+    expected:
+      - "Trust score decremented (FP penalty applied)"
+      - "Admin notified via audit logger"
+      - "Score recalculated: 85 → ~75 (1 FP on 100 submissions)"
+  T07_tlp_enforcement:
+    description: "TLP:AMBER event not published to public TAXII"
+    expected:
+      - "AMBER IOCs withheld from TLP:GREEN TAXII collection"
+      - "OrgAlpha AMBER data visible only to sharing group members"
+  T09_encryption:
+    description: "Verify IOC data encrypted at rest in ES"
+    expected:
+      - "ES document fields encrypted with AES-256-GCM"
+      - "Raw ES query returns ciphertext, not plaintext"
+
+# ── Simulation Runner Parameters ──────────────────────────
+runner:
+  submit_delay_seconds: 2       # delay between IOC batch submissions
+  retry_on_failure: true
+  max_retries: 3
+  dry_run_safe: true            # config validated in dry-run
+  cleanup_tag: "tisp:simulation"

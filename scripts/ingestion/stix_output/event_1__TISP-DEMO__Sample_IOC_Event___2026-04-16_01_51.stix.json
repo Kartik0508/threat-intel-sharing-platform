@@ -1,0 +1,168 @@
+{
+  "type": "bundle",
+  "id": "bundle--e24513af-1aed-464d-be67-a3cccfeca6f3",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "created": "2024-01-01T00:00:00Z",
+      "modified": "2024-01-01T00:00:00Z",
+      "name": "TISP \u2014 Threat Intelligence Sharing Platform",
+      "identity_class": "system",
+      "description": "Automated threat intelligence from TISP OSINT feed ingestion pipeline"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5087aa09-772c-4fb3-bd9b-54eef38f5990",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "ip-dst: 185.220.101.45",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '185.220.101.45']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--65e4dd6c-119d-4c8c-8140-689e4c2ffead",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "ip-dst: 45.142.212.100",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.142.212.100']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--016ab06f-a1b2-4afd-9479-cce7d8401182",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "domain: malicious-c2.example.com",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'malicious-c2.example.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6d3c5c5e-f382-4956-9603-c4d10a834c7b",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "domain: phishing-site.example.net",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'phishing-site.example.net']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--05feed89-af78-4997-9e93-7117f8acb7ef",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: http://evil.example.com/payload.exe",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://evil.example.com/payload.exe']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--34654fcb-12e2-41da-b75a-1b1e86d7c36c",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "md5: d41d8cd98f00b204e9800998ecf8427e",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = 'd41d8cd98f00b204e9800998ecf8427e']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b2e701c7-bcce-44f4-8cae-251a7de529c0",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--12c77512-4ae2-49b7-82dc-5bb2b60468a6",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "email-src: attacker@malicious.example.com",
+      "description": "From MISP event: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 01:51",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[email-message:from_ref.value = 'attacker@malicious.example.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-479c-ae13-9b2505c5cf6d"
+      ]
+    }
+  ]
+}

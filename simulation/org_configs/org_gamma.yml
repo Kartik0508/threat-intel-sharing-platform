@@ -1,0 +1,171 @@
+# ============================================================
+# TISP Simulation — OrgGamma Configuration
+# Section: §11 Multi-Organisation Simulation
+# ============================================================
+#
+# OrgGamma represents an energy-sector CERT with HIGH trust.
+# Active IOC contributor. Demonstrates PII anonymization flow.
+# Campaigns: PhishStorm (credential harvesting)
+
+org:
+  name: "OrgGamma"
+  display_name: "Gamma Energy CERT"
+  sector: "Energy"
+  type: "CERT"
+  jurisdiction: "EU"
+  network: "192.168.30.0/24"
+  description: >
+    Simulated energy-sector CERT. HIGH trust band. Regular IOC
+    contributor. Demonstrates PII anonymization — submits IOC
+    event with embedded PII that is stripped before sharing.
+    Clean submission record, no violations or false positives.
+
+# ── Identity & Credentials ─────────────────────────────────
+identity:
+  misp_org_name: "TISP-Gamma"
+  analyst_email: "analyst@tisp-gamma.local"
+  analyst_password: "Gamma@TISP#Sim2024!"
+  admin_email: "admin@tisp-gamma.local"
+  api_key_env: "MISP_GAMMA_API_KEY"
+
+# ── Trust Score (§7.4) ─────────────────────────────────────
+trust:
+  target_score: 80
+  band: "HIGH"
+  verified: true
+  dsa_signed: true
+  total_submissions: 100
+  false_positives: 0
+  endorsements: 0
+  sharing_privileges:
+    auto_share: true            # HIGH band — auto-share enabled
+    taxii_access: true
+    tlp_levels: ["WHITE", "GREEN", "AMBER"]
+
+# ── Network Profile ────────────────────────────────────────
+network:
+  subnet: "192.168.30.0/24"
+  gateway: "192.168.30.1"
+  analyst_workstation: "192.168.30.10"
+  siem_host: "192.168.30.50"
+  known_ips:
+    - "192.168.30.10"
+    - "192.168.30.11"
+    - "192.168.30.50"
+  geolocation:
+    country: "FR"
+    city: "Paris"
+    lat: 48.8566
+    lon: 2.3522
+
+# ── Simulation Campaigns ──────────────────────────────────
+campaigns:
+  - id: "GAMMA-C1"
+    name: "PhishStorm"
+    description: >
+      Credential harvesting campaign targeting energy sector employees.
+      Uses lookalike domains mimicking legitimate banking portals.
+      Includes PII in raw event — anonymizer must strip before sharing.
+    mitre_attack:
+      - "T1566.001"    # Phishing: Spearphishing Attachment
+      - "T1598.003"    # Phishing for Information: Spearphishing Link
+      - "T1056.001"    # Input Capture: Keylogging
+      - "T1078"        # Valid Accounts
+    threat_level: 3    # LOW (MISP: 3)
+    tlp: "GREEN"
+    tags:
+      - "tisp:phishing"
+      - "tisp:simulation"
+      - "tisp:org:gamma"
+      - "misp-galaxy:phishing=\"credential-harvesting\""
+    iocs:
+      # Unique to OrgGamma
+      - type: "domain"
+        value: "secure-verify.tisp.test"
+        comment: "Phishing domain mimicking bank login portal"
+        to_ids: true
+      - type: "url"
+        value: "https://secure-verify.tisp.test/login"
+        comment: "Credential harvesting landing page"
+        to_ids: true
+      - type: "email-src"
+        value: "phish@secure-verify.tisp.test"
+        comment: "Phishing sender address"
+        to_ids: false
+      - type: "email-src"
+        value: "support@banklogin.tisp.test"
+        comment: "Second phishing sender — lookalike domain"
+        to_ids: false
+      - type: "ip-dst"
+        value: "194.165.16.100"
+        comment: "Phishing infrastructure hosting IP"
+        to_ids: true
+      # SHARED IOC — overlap with TISP-Beta
+      - type: "sha256"
+        value: "cafebabecafebabecafebabecafebabecafebabecafebabecafebabecafebabe"
+        comment: "Shared payload dropper — also in LockVault (OrgBeta)"
+        to_ids: true
+        overlap_orgs: ["OrgBeta"]
+      # SHARED IOC — overlap with ALL THREE orgs
+      - type: "domain"
+        value: "apt-staging.tisp.test"
+        comment: "Shared staging domain — cross-campaign infrastructure"
+        to_ids: true
+        overlap_orgs: ["OrgAlpha", "OrgBeta"]
+
+# ── PII Anonymization Scenario ────────────────────────────
+anonymization_scenario:
+  description: >
+    OrgGamma submits a raw threat report containing PII (analyst name,
+    victim IP, email address). The TISP anonymizer strips all PII
+    before the event is stored or shared. Used in test scenario T05
+    (data anonymization flow).
+  raw_text_with_pii: >
+    Analyst John Smith observed phishing attempt from 192.168.30.10
+    targeting user.victim@energycorp.example. Phone: +49-30-12345678.
+    Malware dropped to /home/jsmith/Downloads/invoice.exe
+  anonymized_expected: >
+    Analyst Analyst-XXX observed phishing attempt from 198.51.100.0
+    targeting 3b5ed8@[anonymized]. Phone: +X-XX-XXX-XXXX.
+    Malware dropped to /home/[user]/Downloads/invoice.exe
+  pii_rules_applied:
+    - "ipv4_anonymization"      # last octet zeroed
+    - "email_hashing"           # SHA-256 prefix
+    - "name_replacement"        # role identifier
+    - "phone_masking"           # digit masking
+    - "path_stripping"          # username removed
+
+# ── Expected Behaviours in Simulation ─────────────────────
+expected_results:
+  T01_ioc_submission:
+    description: "OrgGamma submits PhishStorm campaign IOCs"
+    expected:
+      - "MISP event created with 7 attributes"
+      - "Event auto-shared (HIGH trust band)"
+      - "STIX bundle generated and published to TAXII"
+  T03_alert_trigger:
+    description: "apt-staging.tisp.test cross-org correlation"
+    expected:
+      - "Correlation engine identifies 3-source overlap"
+      - "TheHive case auto-created: severity HIGH"
+      - "All three org names listed as contributing sources"
+  T05_anonymization:
+    description: "OrgGamma raw report with PII is anonymized before sharing"
+    expected:
+      - "data_anonymizer.py processes raw text"
+      - "IPv4 → 198.51.100.0 (last octet zeroed)"
+      - "Email → SHA-256 prefix hash"
+      - "Name → Analyst-XXX role identifier"
+      - "Phone → +X-XX-XXX-XXXX masked"
+      - "Path username → [user]"
+      - "Clean anonymized event stored in MISP"
+      - "Original raw text not persisted"
+
+# ── Simulation Runner Parameters ──────────────────────────
+runner:
+  submit_delay_seconds: 2
+  retry_on_failure: true
+  max_retries: 3
+  dry_run_safe: true
+  cleanup_tag: "tisp:simulation"
+  anonymize_before_submit: true   # run data_anonymizer.py on free-text fields

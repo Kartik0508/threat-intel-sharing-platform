@@ -1,0 +1,69 @@
+{
+  "synced_events": {
+    "1": {
+      "case_id": "~1732656",
+      "case_number": 2,
+      "case_title": "[TISP] MISP #1: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 12:06",
+      "synced_at": "2026-04-16T10:48:04.351014+00:00",
+      "status": "New",
+      "ev_uuid": "1748f021-121b-4a70-9af6-4f63b28e7287"
+    },
+    "2": {
+      "case_id": "~1732736",
+      "case_number": 3,
+      "case_title": "[TISP] MISP #2: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 12:07 UTC",
+      "synced_at": "2026-04-16T10:48:32.743621+00:00",
+      "status": "New",
+      "ev_uuid": "7f9c3e94-aa22-482b-b952-fd96383e4b89"
+    },
+    "3": {
+      "case_id": "~44752992",
+      "case_number": 4,
+      "case_title": "[TISP] MISP #3: [TISP-OSINT] Abuse.ch Feodo Tracker \u2014 2026-04-16 13:46 UTC",
+      "synced_at": "2026-04-16T10:48:34.779089+00:00",
+      "status": "New",
+      "ev_uuid": "73f6d076-b07d-4ddd-ba38-fd6eb0e5f544"
+    },
+    "4": {
+      "case_id": "~42967072",
+      "case_number": 5,
+      "case_title": "[TISP] MISP #4: [TISP-OSINT] Abuse.ch ThreatFox \u2014 2026-04-16 13:46 UTC",
+      "synced_at": "2026-04-16T10:49:02.166345+00:00",
+      "status": "New",
+      "ev_uuid": "3645e17b-228a-40d5-a7b8-49c58c61ff05"
+    },
+    "5": {
+      "case_id": "~84021408",
+      "case_number": 6,
+      "case_title": "[TISP] MISP #5: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 14:12 UTC",
+      "synced_at": "2026-04-16T10:49:33.583749+00:00",
+      "status": "New",
+      "ev_uuid": "97d9cb19-c08e-47c9-8220-3cbdf59883de"
+    },
+    "6": {
+      "case_id": "~84336800",
+      "case_number": 7,
+      "case_title": "[TISP] MISP #6: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 14:16 UTC",
+      "synced_at": "2026-04-16T10:50:09.106990+00:00",
+      "status": "New",
+      "ev_uuid": "70ce93e6-1a50-4b65-b73b-8f6316c0253e"
+    },
+    "7": {
+      "case_id": "~2773120",
+      "case_number": 8,
+      "case_title": "[TISP] MISP #7: [TAXII] MISP Event #1: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 12:06",
+      "synced_at": "2026-04-16T10:50:11.188337+00:00",
+      "status": "New",
+      "ev_uuid": "affd1118-c401-4d60-bb59-1b104bc230b3"
+    },
+    "8": {
+      "case_id": "~46248032",
+      "case_number": 9,
+      "case_title": "[TISP] MISP #8: [TAXII] MISP Event #1: [TISP-DEMO] Sample IOC Event \u2014 2026-04-16 12:06",
+      "synced_at": "2026-04-16T10:50:13.183927+00:00",
+      "status": "New",
+      "ev_uuid": "bd71f09a-3afe-4b03-99f4-501ceeeb88db"
+    }
+  },
+  "last_sync": "2026-04-16T10:50:39.817689+00:00"
+}

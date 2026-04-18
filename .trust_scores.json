@@ -1,0 +1,130 @@
+{
+  "OrgAlpha": {
+    "name": "OrgAlpha",
+    "sector": "Finance",
+    "misp_org_id": null,
+    "verified": true,
+    "dsa_signed": true,
+    "suspended": false,
+    "total_submissions": 100,
+    "false_positives": 0,
+    "clean_submissions": 75,
+    "endorsements": 1,
+    "violations": 0,
+    "score": 90,
+    "history": [
+      {
+        "timestamp": "2026-04-17T08:00:26.654851+00:00",
+        "event_type": "bootstrap",
+        "delta": 35,
+        "note": "Seeded from \u00a711 simulation config (target=85)"
+      },
+      {
+        "timestamp": "2026-04-17T08:01:29.921332+00:00",
+        "event_type": "endorsement",
+        "delta": 5,
+        "note": "endorsement"
+      }
+    ]
+  },
+  "OrgBeta": {
+    "name": "OrgBeta",
+    "sector": "Healthcare",
+    "misp_org_id": null,
+    "verified": true,
+    "dsa_signed": true,
+    "suspended": false,
+    "total_submissions": 100,
+    "false_positives": 34,
+    "clean_submissions": 0,
+    "endorsements": 0,
+    "violations": 0,
+    "score": 60,
+    "history": [
+      {
+        "timestamp": "2026-04-17T08:00:26.654969+00:00",
+        "event_type": "bootstrap",
+        "delta": 10,
+        "note": "Seeded from \u00a711 simulation config (target=60)"
+      },
+      {
+        "timestamp": "2026-04-17T08:01:27.262769+00:00",
+        "event_type": "false_positive",
+        "delta": 0,
+        "note": "Flagged IOC 198.51.100.47 as FP"
+      }
+    ]
+  },
+  "OrgGamma": {
+    "name": "OrgGamma",
+    "sector": "Energy",
+    "misp_org_id": null,
+    "verified": true,
+    "dsa_signed": true,
+    "suspended": false,
+    "total_submissions": 100,
+    "false_positives": 0,
+    "clean_submissions": 50,
+    "endorsements": 0,
+    "violations": 0,
+    "score": 80,
+    "history": [
+      {
+        "timestamp": "2026-04-17T08:00:26.655006+00:00",
+        "event_type": "bootstrap",
+        "delta": 30,
+        "note": "Seeded from \u00a711 simulation config (target=80)"
+      }
+    ]
+  },
+  "OrgDelta": {
+    "name": "OrgDelta",
+    "sector": "Government",
+    "misp_org_id": null,
+    "verified": true,
+    "dsa_signed": true,
+    "suspended": false,
+    "total_submissions": 100,
+    "false_positives": 0,
+    "clean_submissions": 100,
+    "endorsements": 0,
+    "violations": 0,
+    "score": 90,
+    "history": [
+      {
+        "timestamp": "2026-04-17T08:00:26.655036+00:00",
+        "event_type": "bootstrap",
+        "delta": 40,
+        "note": "Seeded from \u00a711 simulation config (target=90)"
+      }
+    ]
+  },
+  "OrgEpsilon": {
+    "name": "OrgEpsilon",
+    "sector": "Technology",
+    "misp_org_id": null,
+    "verified": false,
+    "dsa_signed": false,
+    "suspended": false,
+    "total_submissions": 100,
+    "false_positives": 67,
+    "clean_submissions": 0,
+    "endorsements": 0,
+    "violations": 1,
+    "score": 10,
+    "history": [
+      {
+        "timestamp": "2026-04-17T08:00:26.655064+00:00",
+        "event_type": "bootstrap",
+        "delta": -20,
+        "note": "Seeded from \u00a711 simulation config (target=30)"
+      },
+      {
+        "timestamp": "2026-04-17T08:01:28.572677+00:00",
+        "event_type": "violation",
+        "delta": -20,
+        "note": "violation"
+      }
+    ]
+  }
+}

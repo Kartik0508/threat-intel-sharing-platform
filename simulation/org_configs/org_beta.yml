@@ -1,0 +1,183 @@
+# ============================================================
+# TISP Simulation — OrgBeta Configuration
+# Section: §11 Multi-Organisation Simulation
+# ============================================================
+#
+# OrgBeta represents a healthcare-sector SOC with MEDIUM trust.
+# Acts primarily as a data consumer and occasional contributor.
+# Has submitted a false positive (FP penalty applied).
+# Campaigns: LockVault Ransomware distribution infrastructure
+
+org:
+  name: "OrgBeta"
+  display_name: "Beta Healthcare SOC"
+  sector: "Healthcare"
+  type: "SOC"
+  jurisdiction: "EU"
+  network: "192.168.20.0/24"
+  description: >
+    Simulated healthcare-sector SOC. MEDIUM trust band.
+    Active TAXII consumer. Has 1 false positive on record.
+    Submission require analyst review before publication.
+
+# ── Identity & Credentials ─────────────────────────────────
+identity:
+  misp_org_name: "TISP-Beta"
+  analyst_email: "analyst@tisp-beta.local"
+  analyst_password: "Beta@TISP#Sim2024!"
+  admin_email: "admin@tisp-beta.local"
+  api_key_env: "MISP_BETA_API_KEY"
+
+# ── Trust Score (§7.4) ─────────────────────────────────────
+trust:
+  target_score: 60
+  band: "MEDIUM"
+  verified: true
+  dsa_signed: true
+  total_submissions: 100
+  false_positives: 1            # 1 FP on record — FP penalty applied
+  endorsements: 0
+  sharing_privileges:
+    auto_share: false           # MEDIUM band — analyst review required
+    taxii_access: true          # can consume TAXII feeds
+    taxii_publish: false        # cannot publish until analyst approves
+    tlp_levels: ["WHITE", "GREEN"]
+
+# ── Network Profile ────────────────────────────────────────
+network:
+  subnet: "192.168.20.0/24"
+  gateway: "192.168.20.1"
+  analyst_workstation: "192.168.20.10"
+  siem_host: "192.168.20.50"
+  known_ips:
+    - "192.168.20.10"
+    - "192.168.20.11"
+    - "192.168.20.50"
+  geolocation:
+    country: "NL"
+    city: "Amsterdam"
+    lat: 52.3676
+    lon: 4.9041
+
+# ── Simulation Campaigns ──────────────────────────────────
+campaigns:
+  - id: "BETA-C1"
+    name: "LockVault Ransomware"
+    description: "Ransomware distribution and payment infrastructure targeting healthcare"
+    mitre_attack:
+      - "T1486"        # Data Encrypted for Impact
+      - "T1071.001"    # Application Layer Protocol: Web Protocols
+      - "T1190"        # Exploit Public-Facing Application
+      - "T1566.002"    # Phishing: Spearphishing Link
+    threat_level: 2    # MEDIUM
+    tlp: "GREEN"
+    tags:
+      - "tisp:ransomware"
+      - "tisp:simulation"
+      - "tisp:org:beta"
+      - "misp-galaxy:ransomware=\"LockBit\""
+    iocs:
+      # Unique to OrgBeta
+      - type: "ip-dst"
+        value: "77.91.124.55"
+        comment: "Ransomware C2 — payment portal"
+        to_ids: true
+      - type: "domain"
+        value: "lockvault-pay.tisp.test"
+        comment: "LockVault ransom payment domain"
+        to_ids: true
+      - type: "url"
+        value: "http://lockvault-pay.tisp.test/decrypt"
+        comment: "Decryption key retrieval endpoint"
+        to_ids: true
+      - type: "url"
+        value: "http://77.91.124.55/payload.exe"
+        comment: "Initial payload delivery URL"
+        to_ids: true
+      - type: "sha1"
+        value: "aabbccddeeaabbccddeeaabbccddeeaabbccddee"
+        comment: "Ransomware dropper SHA1"
+        to_ids: true
+      # SHARED IOCs — overlap with TISP-Alpha (triggers correlation)
+      - type: "ip-dst"
+        value: "45.142.212.55"
+        comment: "Shared infrastructure — also C2 in ShadowNet (OrgAlpha)"
+        to_ids: true
+        overlap_orgs: ["OrgAlpha"]
+      - type: "md5"
+        value: "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
+        comment: "Shared payload hash — Alpha and Beta"
+        to_ids: true
+        overlap_orgs: ["OrgAlpha"]
+      # SHARED IOC — overlap with TISP-Gamma
+      - type: "sha256"
+        value: "cafebabecafebabecafebabecafebabecafebabecafebabecafebabecafebabe"
+        comment: "Shared dropper hash — Beta and Gamma"
+        to_ids: true
+        overlap_orgs: ["OrgGamma"]
+      # SHARED IOC — overlap with ALL THREE
+      - type: "domain"
+        value: "apt-staging.tisp.test"
+        comment: "Staging domain — shared infrastructure"
+        to_ids: true
+        overlap_orgs: ["OrgAlpha", "OrgGamma"]
+
+# ── False Positive Scenario ────────────────────────────────
+false_positive_scenario:
+  description: >
+    OrgBeta incorrectly flags OrgAlpha's IOC 45.142.212.55 as a false
+    positive. This triggers a trust score penalty on OrgAlpha and an
+    admin notification. Used in test scenario T04.
+  ioc_flagged:
+    type: "ip-dst"
+    value: "45.142.212.55"
+    submitted_by: "OrgAlpha"
+  flagged_by: "OrgBeta"
+  reason: "IP observed as legitimate CDN node in internal traffic analysis"
+  outcome:
+    alpha_score_before: 85
+    alpha_score_after: 75       # approx — 1 FP on 100 submissions
+    admin_notification: true
+    audit_event: "false_positive"
+
+# ── TAXII Consumer Profile ────────────────────────────────
+taxii_consumption:
+  collections:
+    - name: "iocs"
+      filter_tlp: ["WHITE", "GREEN"]
+      poll_interval_minutes: 15
+      since_days: 7
+  expected_from_alpha: true     # should receive OrgAlpha's GREEN/WHITE IOCs
+  expected_from_gamma: true
+
+# ── Expected Behaviours in Simulation ─────────────────────
+expected_results:
+  T02_taxii_pull:
+    description: "OrgBeta pulls TAXII iocs collection"
+    expected:
+      - "Receives STIX bundle containing OrgAlpha's TLP:GREEN IOCs"
+      - "apt-staging.tisp.test domain present in bundle"
+      - "45.142.212.55 present (GREEN level)"
+      - "TLP:AMBER IOCs from OrgAlpha withheld"
+  T04_false_positive:
+    description: "OrgBeta flags OrgAlpha IOC 45.142.212.55 as FP"
+    expected:
+      - "FP event recorded in trust_scores.json"
+      - "OrgAlpha score recalculated with FP penalty"
+      - "Admin notification logged in audit_logger"
+      - "OrgBeta FP count incremented"
+  T05_rbac_test:
+    description: "OrgBeta ReadOnly user attempts to publish event"
+    expected:
+      - "MISP returns HTTP 403 Forbidden"
+      - "Audit event logged: outcome=failure, category=authentication"
+      - "No event published to TAXII"
+
+# ── Simulation Runner Parameters ──────────────────────────
+runner:
+  submit_delay_seconds: 2
+  retry_on_failure: true
+  max_retries: 3
+  dry_run_safe: true
+  cleanup_tag: "tisp:simulation"
+  review_gate: true             # MEDIUM band: submissions pause for analyst review

@@ -1,0 +1,587 @@
+# =============================================================================
+# TISP — Threat Intelligence Sharing Platform
+# Docker Compose — Full Stack Deployment
+# Phase 1: Foundation
+#
+# Services:
+#   - Nginx           (Reverse proxy / TLS)
+#   - MISP            (Core CTI sharing) + MySQL + Redis
+#   - OpenCTI         (Graph intelligence) + PostgreSQL + Redis + MinIO + RabbitMQ
+#   - OpenCTI Worker  (Background processing)
+#   - TheHive         (Incident response)
+#   - Cortex          (Automated analysis)
+#   - Elasticsearch   (Shared search engine — OpenCTI, TheHive, ELK)
+#   - Kibana          (Dashboards)
+#   - Logstash        (Data pipeline)
+#   - Yeti            (IOC repository & enrichment) + ArangoDB
+#
+# Before first run: bash setup.sh
+# Start:           docker compose up -d
+# Stop:            docker compose down
+# Destroy + data:  docker compose down -v
+# =============================================================================
+
+# =============================================================================
+# NETWORKS
+# =============================================================================
+networks:
+  tisp-net:
+    name: tisp-net
+    driver: bridge
+
+# =============================================================================
+# VOLUMES — all persistent data lives here
+# =============================================================================
+volumes:
+  misp-db-data:
+  misp-redis-data:
+  opencti-postgres-data:
+  opencti-redis-data:
+  opencti-minio-data:
+  opencti-rabbitmq-data:
+  elasticsearch-data:
+  thehive-db-data:
+  thehive-files-data:
+  cortex-data:
+  kibana-data:
+  logstash-data:
+  nginx-logs:
+  yeti-arangodb-data:
+  yeti-data:
+
+# =============================================================================
+# SERVICES
+# =============================================================================
+services:
+
+  # ===========================================================================
+  # NGINX — Reverse Proxy & TLS Termination
+  # Routes all services via HTTPS virtual hosts:
+  #   misp.tisp.local     → misp:80
+  #   opencti.tisp.local  → opencti:8080
+  #   thehive.tisp.local  → thehive:9000
+  #   kibana.tisp.local   → kibana:5601
+  #   cortex.tisp.local   → cortex:9001
+  # ===========================================================================
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: tisp-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./security/tls/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./security/tls/certs:/etc/nginx/certs:ro
+      - nginx-logs:/var/log/nginx
+    networks:
+      - tisp-net
+    depends_on:
+      - misp
+      - opencti
+      - thehive
+      - kibana
+      - cortex
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    mem_limit: 128m
+
+  # ===========================================================================
+  # MISP DATABASE — MySQL 8.0
+  # ===========================================================================
+  misp-db:
+    image: mysql:8.0
+    container_name: tisp-misp-db
+    restart: unless-stopped
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --innodb-buffer-pool-size=256M
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MISP_DB_NAME}
+      MYSQL_USER: ${MISP_DB_USER}
+      MYSQL_PASSWORD: ${MISP_DB_PASSWORD}
+    volumes:
+      - misp-db-data:/var/lib/mysql
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1",
+             "-u", "root", "--password=${MYSQL_ROOT_PASSWORD}"]
+      interval: 20s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+    mem_limit: 512m
+
+  # ===========================================================================
+  # MISP REDIS — Cache & Queue
+  # ===========================================================================
+  misp-redis:
+    image: redis:7.2-alpine
+    container_name: tisp-misp-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --maxmemory 128mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+    volumes:
+      - misp-redis-data:/data
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 192m
+
+  # ===========================================================================
+  # MISP — Malware Information Sharing Platform
+  # Web UI: https://misp.tisp.local
+  # Default login: see MISP_ADMIN_EMAIL / MISP_ADMIN_PASSWORD in .env
+  # ===========================================================================
+  misp:
+    image: ghcr.io/misp/misp-docker/misp-core:latest
+    container_name: tisp-misp
+    restart: unless-stopped
+    env_file:
+      - configs/misp/misp-config.env
+    environment:
+      BASE_URL: "https://misp.tisp.local"
+      CRON_USER_ID: "1"
+      REDIS_FQDN: misp-redis
+      REDIS_HOST: misp-redis
+      ENABLE_REDIS_EMPTY_PASSWORD: "true"
+      MYSQL_HOST: misp-db
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MISP_DB_NAME}
+      MYSQL_USER: ${MISP_DB_USER}
+      MYSQL_PASSWORD: ${MISP_DB_PASSWORD}
+      ADMIN_EMAIL: ${MISP_ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${MISP_ADMIN_PASSWORD}
+      ADMIN_ORG: ${MISP_ADMIN_ORG}
+      SECURITY_SALT: ${MISP_SECURITY_SALT}
+      MISP_MODULES_FQDN: "http://misp-modules"
+      WORKERS: "1"
+      INIT_SETTINGS: "true"
+      NOREDIR: "true"
+    networks:
+      - tisp-net
+    depends_on:
+      misp-db:
+        condition: service_healthy
+      misp-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost/users/login > /dev/null 2>&1 || exit 1"]
+      interval: 60s
+      timeout: 30s
+      retries: 15
+      start_period: 300s
+    ports:
+      - "8888:80"
+    mem_limit: 1g
+
+  # ===========================================================================
+  # MISP MODULES — Enrichment & Expansion Modules
+  # ===========================================================================
+  misp-modules:
+    image: ghcr.io/misp/misp-docker/misp-modules:latest
+    container_name: tisp-misp-modules
+    restart: unless-stopped
+    environment:
+      REDIS_BACKEND: misp-redis
+    networks:
+      - tisp-net
+    depends_on:
+      misp-redis:
+        condition: service_healthy
+    mem_limit: 512m
+
+  # ===========================================================================
+  # OPENCTI DATABASE — PostgreSQL 15
+  # ===========================================================================
+  opencti-db:
+    image: postgres:15-alpine
+    container_name: tisp-opencti-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${OPENCTI_DB_NAME}
+      POSTGRES_USER: ${OPENCTI_DB_USER}
+      POSTGRES_PASSWORD: ${OPENCTI_DB_PASSWORD}
+    volumes:
+      - opencti-postgres-data:/var/lib/postgresql/data
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD-SHELL",
+             "pg_isready -U ${OPENCTI_DB_USER} -d ${OPENCTI_DB_NAME} -h 127.0.0.1"]
+      interval: 20s
+      timeout: 10s
+      retries: 8
+      start_period: 30s
+    mem_limit: 512m
+
+  # ===========================================================================
+  # OPENCTI REDIS — Cache & Session
+  # ===========================================================================
+  opencti-redis:
+    image: redis:7.2-alpine
+    container_name: tisp-opencti-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --maxmemory 128mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+    volumes:
+      - opencti-redis-data:/data
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 192m
+
+  # ===========================================================================
+  # MINIO — Object Storage for OpenCTI file attachments
+  # ===========================================================================
+  opencti-minio:
+    image: minio/minio:latest
+    container_name: tisp-opencti-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - opencti-minio-data:/data
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    mem_limit: 256m
+
+  # ===========================================================================
+  # RABBITMQ — Message Broker for OpenCTI workers
+  # ===========================================================================
+  opencti-rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: tisp-opencti-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - opencti-rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 60s
+    mem_limit: 256m
+
+  # ===========================================================================
+  # OPENCTI — Graph-based CTI Platform
+  # Web UI: https://opencti.tisp.local
+  # Default login: see OPENCTI_ADMIN_EMAIL / OPENCTI_ADMIN_PASSWORD in .env
+  # ===========================================================================
+  opencti:
+    image: opencti/platform:6.2.18
+    container_name: tisp-opencti
+    restart: unless-stopped
+    environment:
+      NODE_OPTIONS: --max-old-space-size=4096
+      APP__PORT: "8080"
+      APP__BASE_URL: ${OPENCTI_BASE_URL}
+      APP__ADMIN__EMAIL: ${OPENCTI_ADMIN_EMAIL}
+      APP__ADMIN__PASSWORD: ${OPENCTI_ADMIN_PASSWORD}
+      APP__ADMIN__TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      APP__APP_LOGS__LOGS_LEVEL: error
+      DB__CONNECTION_STRING: >-
+        postgres://${OPENCTI_DB_USER}:${OPENCTI_DB_PASSWORD}@opencti-db:5432/${OPENCTI_DB_NAME}
+      REDIS__HOSTNAME: opencti-redis
+      REDIS__PORT: "6379"
+      ELASTICSEARCH__URL: http://elasticsearch:9200
+      MINIO__ENDPOINT: opencti-minio
+      MINIO__PORT: "9000"
+      MINIO__USE_SSL: "false"
+      MINIO__ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO__SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      RABBITMQ__HOSTNAME: opencti-rabbitmq
+      RABBITMQ__PORT: "5672"
+      RABBITMQ__PORT_MANAGEMENT: "15672"
+      RABBITMQ__MANAGEMENT_SSL: "false"
+      RABBITMQ__USERNAME: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ__PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+      SMTP__HOSTNAME: localhost
+      SMTP__PORT: "25"
+      PROVIDERS__LOCAL__STRATEGY: LocalStrategy
+    networks:
+      - tisp-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      opencti-db:
+        condition: service_healthy
+      opencti-redis:
+        condition: service_healthy
+      opencti-minio:
+        condition: service_healthy
+      opencti-rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL",
+             "wget -qO- --post-data='{\"query\":\"{about{version}}\"}' --header='Content-Type: application/json' http://localhost:8080/graphql || exit 1"]
+      interval: 60s
+      timeout: 30s
+      retries: 10
+      start_period: 180s
+    mem_limit: 2g
+
+  # ===========================================================================
+  # OPENCTI WORKER — Background data processing
+  # ===========================================================================
+  opencti-worker:
+    image: opencti/worker:6.2.18
+    container_name: tisp-opencti-worker
+    restart: unless-stopped
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      WORKER_LOG_LEVEL: error
+    networks:
+      - tisp-net
+    depends_on:
+      opencti:
+        condition: service_healthy
+    mem_limit: 512m
+    deploy:
+      replicas: 1
+
+  # ===========================================================================
+  # ELASTICSEARCH — Shared Search & Analytics Engine
+  # Used by: OpenCTI, TheHive, Cortex, Kibana, Logstash
+  # NOTE: xpack.security disabled for development.
+  #       Enable and configure for production.
+  # ===========================================================================
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: tisp-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.security.http.ssl.enabled=false
+      - bootstrap.memory_lock=true
+      - ES_JAVA_OPTS=${ES_JAVA_OPTS}
+      - cluster.name=tisp-cluster
+      - node.name=tisp-es-node-01
+      - indices.query.bool.max_clause_count=4096
+      - script.max_compilations_rate=1024/1m
+      - http.cors.enabled=true
+      - http.cors.allow-origin="*"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+      - ./configs/elk/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD-SHELL",
+             "curl -sf 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 15
+      start_period: 120s
+    mem_limit: 2g
+
+  # ===========================================================================
+  # KIBANA — Visualization & Dashboards
+  # Web UI: https://kibana.tisp.local
+  # ===========================================================================
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.13.4
+    container_name: tisp-kibana
+    restart: unless-stopped
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - XPACK_SECURITY_ENABLED=false
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=${KIBANA_ENCRYPTION_KEY}
+      - SERVER_HOST=0.0.0.0
+      - SERVER_NAME=tisp-kibana
+      - LOGGING_QUIET=true
+    volumes:
+      - ./configs/elk/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+      - kibana-data:/usr/share/kibana/data
+    networks:
+      - tisp-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL",
+             "curl -sf http://localhost:5601/api/status | grep -q '\"level\":\"available\"' || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 120s
+    mem_limit: 1g
+
+  # ===========================================================================
+  # LOGSTASH — Data Processing Pipeline
+  # Ingests MISP events → normalizes → indexes to Elasticsearch
+  # ===========================================================================
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.13.4
+    container_name: tisp-logstash
+    restart: unless-stopped
+    environment:
+      - LS_JAVA_OPTS=-Xms512m -Xmx512m
+      - XPACK_MONITORING_ENABLED=false
+      - MISP_URL=http://misp
+      - MISP_ADMIN_KEY=${MISP_ADMIN_API_KEY}
+    volumes:
+      - ./configs/elk/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - logstash-data:/usr/share/logstash/data
+    networks:
+      - tisp-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9600/ || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 5
+      start_period: 60s
+    mem_limit: 768m
+
+  # ===========================================================================
+  # THEHIVE — Incident Response & Case Management
+  # Web UI: https://thehive.tisp.local
+  # Default login: admin@thehive.local / secret (set on first login)
+  # ===========================================================================
+  thehive:
+    image: strangebee/thehive:5.3
+    container_name: tisp-thehive
+    restart: unless-stopped
+    environment:
+      - JVM_OPTS=-Xms512m -Xmx1g
+    volumes:
+      - ./configs/thehive/application.conf:/etc/thehive/application.conf:ro
+      - thehive-db-data:/data/db
+      - thehive-files-data:/data/files
+    networks:
+      - tisp-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:9000/api/v1/status | grep -qE '200|401'"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 120s
+    mem_limit: 1g
+
+  # ===========================================================================
+  # CORTEX — Automated Observable Analysis
+  # Web UI: https://cortex.tisp.local
+  # Analyzers: VirusTotal, AbuseIPDB, Shodan, MaxMind, URLScan
+  # NOTE: Requires Docker socket access to run analyzers as containers
+  # ===========================================================================
+  cortex:
+    image: thehiveproject/cortex:latest
+    container_name: tisp-cortex
+    restart: unless-stopped
+    environment:
+      - JVM_OPTS=-Xms256m -Xmx512m
+    volumes:
+      - ./configs/cortex/application.conf:/etc/cortex/application.conf:ro
+      - cortex-data:/var/lib/cortex/jobs
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - tisp-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9001/api/status || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 8
+      start_period: 90s
+    mem_limit: 768m
+
+  # ===========================================================================
+  # YETI — IOC Repository & Threat Intelligence Analysis
+  # Web UI: https://yeti.tisp.local  (API port 8000)
+  # Docs:   https://yeti-platform.io
+  # ===========================================================================
+  yeti-arangodb:
+    image: arangodb:3.11
+    container_name: tisp-yeti-arangodb
+    restart: unless-stopped
+    environment:
+      ARANGO_ROOT_PASSWORD: ${YETI_ARANGODB_PASSWORD:-Y3ti@Ar@ng0#2024}
+    volumes:
+      - yeti-arangodb-data:/var/lib/arangodb3
+    networks:
+      - tisp-net
+    healthcheck:
+      test: ["CMD-SHELL", "arangosh --server.password '${ARANGO_ROOT_PASSWORD:-Y3ti@Ar@ng0#2024}' --javascript.execute-string 'db._version()' 2>/dev/null | grep -q version && exit 0 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+    mem_limit: 512m
+
+  yeti:
+    image: yetiplatform/yeti:latest
+    container_name: tisp-yeti
+    restart: unless-stopped
+    environment:
+      # YETI_<SECTION>_<KEY> overrides yeti.conf values
+      YETI_AUTH_SECRET_KEY:   ${YETI_SECRET_KEY:-Y3t1#S3cr3t@TISP2024!SecureKey32}
+      YETI_ARANGODB_PASSWORD: ${YETI_ARANGODB_PASSWORD:-Y3ti@Ar@ng0#2024}
+    command: ["bash", "-c", "uv run uvicorn core.web.webapp:app --host 0.0.0.0 --workers 1 --log-level=info"]
+    volumes:
+      - ./configs/yeti/yeti.conf:/app/yeti.conf:ro
+      - yeti-data:/opt/yeti/exports
+    networks:
+      - tisp-net
+    depends_on:
+      yeti-arangodb:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/v2/auth/token -X POST -d 'username=x&password=x' || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 60s
+    mem_limit: 768m

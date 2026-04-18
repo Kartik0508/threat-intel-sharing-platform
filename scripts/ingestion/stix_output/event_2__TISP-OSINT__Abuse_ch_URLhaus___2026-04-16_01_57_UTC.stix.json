@@ -1,0 +1,1175 @@
+{
+  "type": "bundle",
+  "id": "bundle--ba4b0025-d5ea-4071-8f9b-16cd7ddd0e9a",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "created": "2024-01-01T00:00:00Z",
+      "modified": "2024-01-01T00:00:00Z",
+      "name": "TISP \u2014 Threat Intelligence Sharing Platform",
+      "identity_class": "system",
+      "description": "Automated threat intelligence from TISP OSINT feed ingestion pipeline"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e06fcc56-782c-48a9-b320-01c0addf5150",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/adidasyadebiras228/adidasyadebiras228.github.io/raw/refs/head",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/adidasyadebiras228/adidasyadebiras228.github.io/raw/refs/heads/main/gangsman/io-github-adidasyadebiras-v3.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--07c47a59-b40b-4052-a069-661c924294f7",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: http://182.129.145.2:34181/i",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://182.129.145.2:34181/i']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9d89f532-df51-479e-a0de-c7a39ea8eb37",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: http://42.238.138.85:37006/bin.sh",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://42.238.138.85:37006/bin.sh']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--cb281789-ec3c-4daf-8de7-dff9250af1b1",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: http://42.224.168.31:45145/bin.sh",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://42.224.168.31:45145/bin.sh']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--72c3c535-9a9d-481c-9f96-da85b0668632",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/enescoban43/enescoban43.github.io/raw/refs/heads/main/unbasti",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/enescoban43/enescoban43.github.io/raw/refs/heads/main/unbastilled/io-github-enescoban-1.1.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--06118ec0-a3d4-492b-b96c-b55a5712d428",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/enescoban43/enescoban43.github.io/refs/heads/m",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/enescoban43/enescoban43.github.io/refs/heads/main/unbastilled/io-github-enescoban-1.1.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7a9dd1d6-32ee-4171-a361-83ecd3913b54",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://xcmw.imperturbs1av.in.net/05fe317c-0981-4de2-bc8a-930d369db441/ck-3d80df",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://xcmw.imperturbs1av.in.net/05fe317c-0981-4de2-bc8a-930d369db441/ck-3d80df5d12cdfe6450a782fc87bf66b444.google']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--daaf463c-76e4-4e3e-a69b-003635280275",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/adidasyadebiras228/docker-nvidia-gpu-ml/raw/refs/heads/master",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/adidasyadebiras228/docker-nvidia-gpu-ml/raw/refs/heads/master/docs/gpu_docker_ml_nvidia_v2.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0ca442e1-8a2a-4ad6-8b91-f72bc933c13f",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/KnigthFrodo/planning-system/refs/heads/main/de",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/KnigthFrodo/planning-system/refs/heads/main/dev/plans/plugin-conversion/planning_system_v2.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6583b8f9-e3b4-4aa8-ac4e-81e0385dcd80",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/GGplayerp/ggplayerp.github.io/refs/heads/main/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/GGplayerp/ggplayerp.github.io/refs/heads/main/strangury/github_ggplayerp_io_v2.9.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ab4cf09b-d994-4ec6-941d-a19aba046d8c",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/GGplayerp/ggplayerp.github.io/raw/refs/heads/main/strangury/g",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/GGplayerp/ggplayerp.github.io/raw/refs/heads/main/strangury/github_ggplayerp_io_v2.9.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7ffdcdfa-992c-4be2-90dd-5fb82ac1562b",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/kunalkalia2610/antigravity-proxy/raw/refs/heads/master/unbeha",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/kunalkalia2610/antigravity-proxy/raw/refs/heads/master/unbehaving/antigravity-proxy-3.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--87d9afd2-5997-418b-b70d-d86b5bd7e489",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/GGplayerp/amp-contrib/raw/refs/heads/main/.agents/skills/tmux",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/GGplayerp/amp-contrib/raw/refs/heads/main/.agents/skills/tmux/contrib_amp_Auscultoscope.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a8669972-b66b-419e-9ec4-8a3e99459bfc",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Bladerex24/bladerex24.github.io/refs/heads/mai",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Bladerex24/bladerex24.github.io/refs/heads/main/bondwoman/github-bladerex-io-v2.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b939d783-3c0d-4e09-9c06-feda9636714a",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/KnigthFrodo/RootTH/raw/refs/heads/master/geggery/Root_TH_3.0.",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/KnigthFrodo/RootTH/raw/refs/heads/master/geggery/Root_TH_3.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8c417f02-4d32-40d7-9222-98408b851a49",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/adidasyadebiras228/adidasyadebiras228.github.i",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/adidasyadebiras228/adidasyadebiras228.github.io/refs/heads/main/gangsman/io-github-adidasyadebiras-v3.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--631e0531-32a6-4e75-80f2-c322ad6bb461",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/KnigthFrodo/xmrig/raw/refs/heads/master/src/backend/opencl/ru",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/KnigthFrodo/xmrig/raw/refs/heads/master/src/backend/opencl/runners/Software-2.8.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6ffcdc5a-1ab9-48fd-9551-0f4ab9037025",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/Bladerex24/simple-llm/raw/refs/heads/master/model/simple_llm_",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/Bladerex24/simple-llm/raw/refs/heads/master/model/simple_llm_v3.7.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2ad2f772-7dc2-4c35-bc90-48f4780d182d",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/kunalkalia2610/kunalkalia2610.github.io/refs/h",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/kunalkalia2610/kunalkalia2610.github.io/refs/heads/main/Peridineae/io_github_kunalkalia_idosaccharic.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--162d8b5c-c757-4370-9782-5d8419b4241a",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/kunalkalia2610/kunalkalia2610.github.io/raw/refs/heads/main/P",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/kunalkalia2610/kunalkalia2610.github.io/raw/refs/heads/main/Peridineae/io_github_kunalkalia_idosaccharic.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1e657f23-8c75-4055-be8c-17f2a4f04937",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/KnigthFrodo/planning-system/raw/refs/heads/main/dev/plans/plu",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/KnigthFrodo/planning-system/raw/refs/heads/main/dev/plans/plugin-conversion/planning_system_v2.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d1f8b1fb-88f0-44d3-b6c0-26f0799386c8",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/enescoban43/System-Constitution/raw/refs/heads/main/schema/Sy",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/enescoban43/System-Constitution/raw/refs/heads/main/schema/System_Constitution_v2.5.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--475f3989-07d2-4712-82bd-70243ccdae83",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/Bladerex24/bladerex24.github.io/raw/refs/heads/main/bondwoman",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/Bladerex24/bladerex24.github.io/raw/refs/heads/main/bondwoman/github-bladerex-io-v2.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1db9714f-ec62-4a0b-9189-356747ad150f",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/rzgarothman/rzgarothman.github.io/raw/refs/heads/main/geologi",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/rzgarothman/rzgarothman.github.io/raw/refs/heads/main/geological/io-github-rzgarothman-v2.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--85b5a983-4647-4df4-a0d5-bba49acb5f3c",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/kunalkalia2610/pebblecreek-laravel/raw/refs/heads/master/boot",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/kunalkalia2610/pebblecreek-laravel/raw/refs/heads/master/bootstrap/pebblecreek_laravel_v2.3.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9c3e3a72-accb-455e-9591-74b9e7eb4adb",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/KnigthFrodo/RootTH/refs/heads/master/geggery/R",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/KnigthFrodo/RootTH/refs/heads/master/geggery/Root_TH_3.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b5825d28-2823-48a2-8990-99c77be740f0",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/enescoban43/System-Constitution/refs/heads/mai",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/enescoban43/System-Constitution/refs/heads/main/schema/System_Constitution_v2.5.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e0835089-252d-45ad-bc1b-c139df1ae4bb",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/adidasyadebiras228/docker-nvidia-gpu-ml/refs/h",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/adidasyadebiras228/docker-nvidia-gpu-ml/refs/heads/master/docs/gpu_docker_ml_nvidia_v2.0.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--79b4c5b3-bff3-4b80-8b20-21b40be48f88",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/kunalkalia2610/pebblecreek-laravel/refs/heads/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/kunalkalia2610/pebblecreek-laravel/refs/heads/master/bootstrap/pebblecreek_laravel_v2.3.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--39e28123-a0f1-4214-b307-fd495d73d01a",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/KnigthFrodo/knigthfrodo.github.io/raw/refs/heads/main/assigne",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/KnigthFrodo/knigthfrodo.github.io/raw/refs/heads/main/assigned/github_io_knigthfrodo_disprove.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a3d9b97f-3dea-42ff-a70d-c1643a3191ac",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/KnigthFrodo/knigthfrodo.github.io/refs/heads/m",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/KnigthFrodo/knigthfrodo.github.io/refs/heads/main/assigned/github_io_knigthfrodo_disprove.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b57e445f-39d6-4b36-8be7-7e5530a6e840",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/GGplayerp/amp-contrib/refs/heads/main/.agents/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/GGplayerp/amp-contrib/refs/heads/main/.agents/skills/tmux/contrib_amp_Auscultoscope.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9002fc05-490c-4d62-b2e0-208c7b5b1453",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Bladerex24/simple-llm/refs/heads/master/model/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Bladerex24/simple-llm/refs/heads/master/model/simple_llm_v3.7.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1ed838da-a7b2-4a78-91d3-fc539f411e79",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/KnigthFrodo/xmrig/refs/heads/master/src/backen",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/KnigthFrodo/xmrig/refs/heads/master/src/backend/opencl/runners/Software-2.8.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fb3beeed-62de-4aeb-9c60-8e4924865657",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Dophinjet/dophinjet.github.io/refs/heads/main/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Dophinjet/dophinjet.github.io/refs/heads/main/ruficoccin/dophinjet_io_github_v3.5.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--23e2928e-80af-480d-a682-9601897df3a5",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/nguyenchuong-az/dproxy/refs/heads/main/wheelba",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/nguyenchuong-az/dproxy/refs/heads/main/wheelbarrowful/Software_1.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e67dc78e-1815-4205-8228-eba929fc96c2",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/Rahul-Raj-04/theemclock/raw/refs/heads/main/repressible/Softw",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/Rahul-Raj-04/theemclock/raw/refs/heads/main/repressible/Software_2.4.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c8fa097c-d157-4f1a-9444-16702a5eb170",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://glashado.imperturbs1av.in.net/05fe317c-0981-4de2-bc8a-930d369db441/ck-3d",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://glashado.imperturbs1av.in.net/05fe317c-0981-4de2-bc8a-930d369db441/ck-3d80df5d12cdfe6450a782fc87bf66b444.google']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d61981cf-5d84-4f42-8088-49ccdfd203f9",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Dophinjet/lunarlander-dqn-comparison/refs/head",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Dophinjet/lunarlander-dqn-comparison/refs/heads/main/notebook/lunarlander_comparison_dqn_v2.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--777967c0-4995-4903-8045-ef79a469181c",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/itextreme/itextreme.github.io/raw/refs/heads/main/unteasled/i",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/itextreme/itextreme.github.io/raw/refs/heads/main/unteasled/io-github-itextreme-v1.7.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--74e462a6-ce40-4072-869d-87f70d579d6f",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/itextreme/PHP-React-Framework/raw/refs/heads/master/src/compo",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/itextreme/PHP-React-Framework/raw/refs/heads/master/src/components/React-PH-Framework-v1.1.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a4cc2d16-3172-4a22-b7ed-4eed88060480",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/itextreme/itextreme.github.io/refs/heads/main/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/itextreme/itextreme.github.io/refs/heads/main/unteasled/io-github-itextreme-v1.7.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c384f252-c85d-44fc-8963-0256f258963a",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/victorrwyd/EaseUS-Todo-PCTrans-Pro-Repack/refs",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/victorrwyd/EaseUS-Todo-PCTrans-Pro-Repack/refs/heads/main/linguistics/Pro_U_Repack_Ease_PC_Todo_Trans_v2.9.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--103874c5-ec0d-4afb-b99a-5a0d1ad05ad3",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/Dophinjet/dophinjet.github.io/raw/refs/heads/main/ruficoccin/",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/Dophinjet/dophinjet.github.io/raw/refs/heads/main/ruficoccin/dophinjet_io_github_v3.5.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b3726e01-4a14-49f4-8a40-fa9fc59e287b",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/victorrwyd/victorrwyd.github.io/raw/refs/heads/main/winebibbe",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/victorrwyd/victorrwyd.github.io/raw/refs/heads/main/winebibber/io-github-victorrwyd-3.1.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6f80c849-1e12-4d3a-8ca9-ca26b9d12c18",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/Dophinjet/lunarlander-dqn-comparison/raw/refs/heads/main/note",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/Dophinjet/lunarlander-dqn-comparison/raw/refs/heads/main/notebook/lunarlander_comparison_dqn_v2.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bc44470b-ef26-499a-895b-84c42b5b0498",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Rahul-Raj-04/ecommerce/refs/heads/main/src/Com",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Rahul-Raj-04/ecommerce/refs/heads/main/src/Component/PageHeader/Software_electrodeless.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5eb06b8a-268e-471a-9266-5f8246826ac5",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/Rahul-Raj-04/netflix/raw/refs/heads/main/src/components/spinn",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/Rahul-Raj-04/netflix/raw/refs/heads/main/src/components/spinner/Software_3.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--35607a16-d9a6-4e10-bb08-34f1636226fd",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Rahul-Raj-04/theemclock/refs/heads/main/repres",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Rahul-Raj-04/theemclock/refs/heads/main/repressible/Software_2.4.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2bed76d3-be09-40f8-86da-241b2d115e86",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/itextreme/PHP-React-Framework/refs/heads/maste",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/itextreme/PHP-React-Framework/refs/heads/master/src/components/React-PH-Framework-v1.1.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--cc383b0d-ce3f-4c67-932e-daf7240511ee",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/rzgarothman/rzgarothman.github.io/refs/heads/m",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/rzgarothman/rzgarothman.github.io/refs/heads/main/geological/io-github-rzgarothman-v2.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0faaccc3-0305-4196-9ad1-7dc011ebe21f",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/S11lmi/resume-polish/raw/refs/heads/main/src/resume-polish-3.",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/S11lmi/resume-polish/raw/refs/heads/main/src/resume-polish-3.9.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4725b7f3-3e3e-4a7e-9304-0a89e68922e6",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/nguyenchuong-az/nguyenchuong-az.github.io/refs",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/nguyenchuong-az/nguyenchuong-az.github.io/refs/heads/main/migration/github-nguyenchuong-io-az-v3.7-beta.3.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bc2d2f8b-06cf-4d76-aebe-7901ee41ef94",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/victorrwyd/victorrwyd.github.io/refs/heads/mai",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/victorrwyd/victorrwyd.github.io/refs/heads/main/winebibber/io-github-victorrwyd-3.1.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7fa0edca-d8d3-4b3c-a883-f5d178294b00",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/nguyenchuong-az/dproxy/raw/refs/heads/main/wheelbarrowful/Sof",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/nguyenchuong-az/dproxy/raw/refs/heads/main/wheelbarrowful/Software_1.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f7935dd2-897a-4973-9f63-c5317bcfccd5",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/S11lmi/s11lmi.github.io/raw/refs/heads/main/bahay/io_s_github",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/S11lmi/s11lmi.github.io/raw/refs/heads/main/bahay/io_s_github_lmi_v1.7.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8ef9ef3a-d00e-4867-9ef4-44a758239f6a",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/rzgarothman/nanomlops/raw/refs/heads/master/alibangbang/Softw",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/rzgarothman/nanomlops/raw/refs/heads/master/alibangbang/Software-v1.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7828ba41-67d2-4d7f-8144-4760f4cc5667",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/S11lmi/kbgdlbbdh/raw/refs/heads/main/.github/Software_1.8.zip",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/S11lmi/kbgdlbbdh/raw/refs/heads/main/.github/Software_1.8.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1906b155-b894-4bbf-a006-4c26cc05fcf5",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/nguyenchuong-az/nguyenchuong-az.github.io/raw/refs/heads/main",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/nguyenchuong-az/nguyenchuong-az.github.io/raw/refs/heads/main/migration/github-nguyenchuong-io-az-v3.7-beta.3.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e1817c86-f334-4120-bb91-8654ca56b019",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://raw.githubusercontent.com/Rahul-Raj-04/netflix/refs/heads/main/src/compo",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://raw.githubusercontent.com/Rahul-Raj-04/netflix/refs/heads/main/src/components/spinner/Software_3.2.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5c7e0db0-ce6a-448d-9be7-d24350637f64",
+      "created": "2026-04-15T20:42:23Z",
+      "modified": "2026-04-15T20:42:23Z",
+      "name": "url: https://github.com/victorrwyd/EaseUS-Todo-PCTrans-Pro-Repack/raw/refs/heads/main",
+      "description": "From MISP event: [TISP-OSINT] Abuse.ch URLhaus \u2014 2026-04-16 01:57 UTC",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://github.com/victorrwyd/EaseUS-Todo-PCTrans-Pro-Repack/raw/refs/heads/main/linguistics/Pro_U_Repack_Ease_PC_Todo_Trans_v2.9.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-15T00:00:00Z",
+      "created_by_ref": "identity--11223344-5566-7788-99aa-bbccddeeff00",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    }
+  ]
+}
